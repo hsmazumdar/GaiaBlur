@@ -1,0 +1,21 @@
+{
+  "candidate": {
+    "n": 23,
+    "median_pm_peak_sig": 34.01011754225638,
+    "frac_sig_gt5": 0.782608695652174
+  },
+  "control": {
+    "n": 500,
+    "median_pm_peak_sig": 3.8533722230933343,
+    "frac_sig_gt5": 0.236
+  },
+  "known": {
+    "n": 800,
+    "median_pm_peak_sig": 6.10967288905263,
+    "frac_sig_gt5": 0.595
+  },
+  "known_pm_match_frac_lt1masyr": 0.58875,
+  "known_pm_match_frac_lt1masyr_sig_gt5": 0.8004201680672269,
+  "control_q99_sig": 18.495673084089493,
+  "candidates_above_control_q99": 14
+}

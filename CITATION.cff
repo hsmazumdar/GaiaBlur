@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this code or these results, please cite the paper."
+title: "GaiaBlur: multi-scale blurred Gaia DR3 star counts"
+authors:
+  - family-names: Mazumdar
+    given-names: Himanshu S.
+    affiliation: "R&D Centre, Dharmsinh Desai University, Nadiad, Gujarat, India"
+    orcid: "https://orcid.org/0000-0001-7561-8348"
+license: MIT
+date-released: 2026-12-13
+preferred-citation:
+  type: article
+  title: "Multi-scale blurred Gaia DR3 star counts as an astrophysical diagnostic: a computational validation study"
+  authors:
+    - family-names: Mazumdar
+      given-names: Himanshu S.
+      orcid: "https://orcid.org/0000-0001-7561-8348"
+  journal: "The Open Journal of Astrophysics (submitted)"
+  year: 2026
