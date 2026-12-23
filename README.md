@@ -53,3 +53,47 @@ Code: MIT licence (`LICENSE`). If you use this work, please cite the paper (`CIT
 ## Acknowledgements
 
 This work has made use of data from the European Space Agency (ESA) mission Gaia (https://www.cosmos.esa.int/gaia), processed by the Gaia Data Processing and Analysis Consortium (DPAC). This research has made use of the SIMBAD database, operated at CDS, Strasbourg, France.
+
+
+## Revision analyses (V6 audit, ablation, blind injection test and V7 fresh-field confirmation)
+
+Added on 23 Dec 2026. These folders hold the code, manifests, predeclared design, reports, figures and result tables of the analyses made for the revised manuscript (draft V7.2). The folders keep the names they had during the work, because the scripts refer to each other by those names. The 13 Dec folders `01_grid_build` to `06_candidate_check` and `results/` are unchanged.
+
+| Folder | What it does | Main scripts |
+|---|---|---|
+| `V6_step1_audit` | Reproduces the v5 catalogue-recovery benchmark (recovery at 1% and 5% false-positive rates, AUC, Tables 3 and 4) from the per-cluster scores, and audits the catalogue selection, the subset by cluster type (with the Hunt & Reffert 2024 types), the declination dependence, the polar edge and mask, and injections. Report: `STEP1_REPORT.md`. | `scripts/recompute_v5.py`, `scripts/selection_subsets.py`, `scripts/saved_maps_by_declination.py`, `scripts/injection_declination.py`, `scripts/polar_edge_and_mask_check.py`, `scripts/polar_excess_check.py`, `scripts/coverage_uniform_test.py`, `scripts/uniform_diag.py` |
+| `V6_step2_ablation` | Ablation on the same parent sample: counts only (A), plus parallax slices (B), plus proper-motion bins (C), with a spatially separated calibration and test split. Report: `STEP2_REPORT.md`; threshold note: `STEP2_C_THRESHOLD_NOTE.md`. | `scripts/step2_build_ab_maps.py`, `scripts/step2_ablation_eval.py` |
+| `V6_step3_blind` | Blind injection test on real Gaia fields: synthetic co-moving groups injected into 6 held-out fields (144 injections), GaiaBlur compared with an HDBSCAN-based baseline at the same number of candidates to inspect. Settings were tuned on 3 calibration fields only and then frozen. Report: `STEP3_REPORT.md`. | `scripts/step3_prep_fields.py`, `scripts/step3_pilot_tune.py`, `scripts/step3_blind_eval.py`, `scripts/step3_post_analysis.py`, `scripts/step3_figures_post.py` |
+| `V6_step4_report` | Summary report of steps 1 to 3 (`STEP4_REPORT.md`) and a copy of the step 3 recall-versus-workload figure. | none |
+| `V7_fresh_fields` | Predeclared confirmation on 6 new held-out fields (144 new injections), with the primary rule and the 1 candidate per deg² operating point fixed in advance. `PREDECLARATION.md` was written at 06:20 IST on 23 Dec 2026, before any new field was extracted. Report: `FRESH_FIELDS_REPORT.md`. `logs/baseline_hashes_before.tsv` lists the SHA256 hashes of the files that existed before the run. | `scripts/fresh_prep_fields.py`, `scripts/fresh_blind_eval.py`, `scripts/fresh_analysis.py`, `scripts/fresh_combined.py`, `scripts/fresh_figures.py`, `scripts/sep_check.py`, `scripts/sep_check2.py` |
+
+### Frozen settings and workload rules
+
+- GaiaBlur: `gb_exc4_bg3` (`min_exc` 4.0, background factor 3.0, `z_floor` 2.0).
+- HDBSCAN-based baseline: `hdb_m8_rob_cst` (`min_cluster_size` 8, `min_samples` 8, robust scaling, `pm_cst` score, tile cap 35,000 stars, seed 101). It is a baseline built for this comparison, not a published pipeline.
+- Both are defined in `V6_step3_blind/scripts/step3_blind_eval.py`. `V7_fresh_fields/scripts/fresh_blind_eval.py` imports those functions unchanged.
+- Workload W is the number of candidates inspected per deg²; each field realization has a 2° × 2° search core (4.0 deg²), so k = round(W × 4) candidates per realization.
+- **Primary rule (`excl_known`):** candidates that match known Hunt & Reffert (2023) clusters are removed first. The remaining candidates are ranked by the method's own score, and the top k are inspected. The primary operating point is W = 1 per deg².
+- **Secondary rule (`count_known`):** all candidates are ranked by score and the top k are inspected, so candidates matching known clusters use up part of the budget.
+- Fields: 5° × 5° cutouts of Gaia DR3 stars with G < 19 and parallax ≥ 0.10 mas, taken from the G3_36 grid.
+
+### Reproducing the revision results
+
+The scripts were written for the author's machine and contain absolute paths, for example `F:\PaperSubmissions2026\GaiaBlur\V6_step3_blind` for the output folders and `D:\Gaia_Hsm\G3_36`, `D:\Gaia_Hsm\G3_Code\PMBlur-Now` and `D:\Gaia_Hsm\G3_Code\BlurDiag-Now` for the inputs. Before re-running, point these constants (near the top of each script) to your copy of this repository and to your local data. The folder names used here are the same as in those paths, so keeping the repository layout is enough for the references between folders. `V7_fresh_fields/scripts/fresh_combined.py` reads `..\V6_step3_blind\...` relative to the current folder, so run it from inside `V7_fresh_fields`.
+
+Inputs that are not in this repository, because they are large:
+
+- the G3_36 grid (`D:\Gaia_Hsm\G3_36`), rebuilt by `01_grid_build` and `02_fill_and_clean`;
+- the v5 run outputs `counts_full.npy`, `groups.npy`, `z_counts.npz`, `pm_zmax.npz` and `cluster_eval.csv` (`cluster_eval.csv` is in `results/pmblur/`);
+- the Hunt & Reffert (2023) catalogue (`hunt_reffert_2023_clusters.csv`, VizieR J/A+A/673/A114). The Hunt & Reffert (2024) catalogue used in step 1 is included as `V6_step1_audit/hunt_reffert_2024_clusters.tsv`.
+
+The cached field cutouts (`fields_cache/*.npz`, about 400 MB) and the step 2 ablation maps (`.npy`/`.npz`, about 180 MB) are not included. The preparation scripts rebuild the cutouts from the grid.
+
+Commands, in order (run each step's scripts from that step's folder unless noted):
+
+1. Step 1: `python scripts\recompute_v5.py <cluster_eval.csv> <output folder>`, then the other `scripts/*.py` in `V6_step1_audit`.
+2. Step 2: `python scripts\step2_build_ab_maps.py`, then `python scripts\step2_ablation_eval.py`.
+3. Step 3: `python scripts\step3_prep_fields.py`, `python scripts\step3_pilot_tune.py`, `python scripts\step3_blind_eval.py`, `python scripts\step3_post_analysis.py`, `python scripts\step3_figures_post.py`.
+4. Fresh fields: from `V7_fresh_fields`, `python scripts\fresh_prep_fields.py`, `python scripts\fresh_blind_eval.py`, `python scripts\fresh_analysis.py`, `python scripts\fresh_combined.py`, `python scripts\fresh_figures.py`.
+
+Without re-running anything, the tables of the revised manuscript can be checked against the saved result tables, for example `V6_step3_blind/step3_curves_by_rule_post.csv`, `V7_fresh_fields/summary_recall_by_workload.csv`, `V7_fresh_fields/summary_per_field.csv` and `V7_fresh_fields/summary_combined_12_fields.csv`. The runs used Python 3.12.

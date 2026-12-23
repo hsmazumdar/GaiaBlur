@@ -1,0 +1,11 @@
+{
+  "stars_A_matched": 396809592,
+  "stars_B_slices": {
+    "far": 154403831,
+    "mid": 200788288,
+    "near": 41617473
+  },
+  "stars_v5_counts_full": 1403258821,
+  "elapsed_s": 206.79,
+  "zmap_elapsed_s": 28.91
+}

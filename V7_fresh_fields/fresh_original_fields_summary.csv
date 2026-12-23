@@ -1,0 +1,7 @@
+field_id,split,regime,n_core_stars,hr23_in_core,hr23_within_1p5deg,gb_raw,gb_merged,gb_w_deg2,gb_hr23_cands,gb_hr23_uniq,gb_dt_s,gb_peak_mb,hdb_raw,hdb_merged,hdb_w_deg2,hdb_hr23_cands,hdb_hr23_uniq,hdb_dt_s,hdb_peak_mb,hdb_subsampled_tiles
+NEW_PLANE_1,fresh_held_out,crowded_plane,213731,16,30,38,36,9.0,1,1,6.37,69.2,424,117,29.25,21,14,83.64,23.6,6
+NEW_PLANE_2,fresh_held_out,crowded_plane,134422,9,24,38,33,8.25,1,1,6.25,50.3,301,101,25.25,6,6,64.39,17.2,4
+NEW_EXTINCT_1,fresh_held_out,patchy_extinct,10951,0,1,22,21,5.25,0,0,3.97,20.8,38,24,6.0,0,0,2.64,2.0,0
+NEW_EXTINCT_2,fresh_held_out,patchy_extinct,14267,1,1,25,23,5.75,0,0,5.77,24.5,58,35,8.75,0,0,3.46,3.6,0
+NEW_LOWDENS_1,fresh_held_out,lower_density,9303,0,0,37,35,8.75,0,0,4.2,19.6,41,32,8.0,0,0,1.89,1.3,0
+NEW_LOWDENS_2,fresh_held_out,lower_density,15150,0,0,38,34,8.5,0,0,5.72,20.6,64,46,11.5,0,0,2.82,1.9,0

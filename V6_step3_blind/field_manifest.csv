@@ -1,0 +1,10 @@
+id,split,regime,l,b,desc,ra0,dec0,core_area_deg2,cutout_area_deg2,n_stars_cutout_g19_plx01,n_stars_core_g19_plx01,n_core_far,n_core_mid,n_core_near,core_med_pmra,core_med_pmdec,core_iqr_pmra,core_iqr_pmdec,known_hr23_within_1p5deg,load_s
+CAL_PLANE,pilot_cal,crowded_plane,30.0,0.0,Inner Galactic plane (Aquila/Scutum),281.52164,-2.60914,4.0,25.0,1522139,149670,53090,88089,8491,-0.82,-3.008,1.925,2.896,16,137.1
+CAL_EXTINCT,pilot_cal,patchy_extinct,80.0,1.0,Cygnus X patchy extinction,307.90812,41.25989,4.0,25.0,260634,37657,3492,23825,10340,-2.361,-4.343,3.813,4.31,20,139.7
+CAL_LOWDENS,pilot_cal,lower_density,150.0,20.0,Intermediate-latitude lower density,92.63107,64.24579,4.0,25.0,118122,18962,4195,10542,4225,1.054,-1.936,3.19,4.807,0,263.8
+TEST_PLANE_1,held_out,crowded_plane,290.0,0.0,Carina tangent crowded plane,166.13129,-60.15962,4.0,25.0,2113795,392972,226994,155501,10477,-6.33,2.211,2.116,1.255,47,228.9
+TEST_PLANE_2,held_out,crowded_plane,330.0,0.0,Norma/Centaurus crowded plane,241.11707,-52.42019,4.0,25.0,1793763,211101,61259,136516,13326,-3.16,-3.895,2.799,2.637,21,250.7
+TEST_EXTINCT_1,held_out,patchy_extinct,110.0,2.0,Cepheus/Cassiopeia patchy extinction,344.42716,61.98202,4.0,25.0,404335,46975,15706,22299,8970,-2.262,-1.67,2.998,1.919,16,272.2
+TEST_EXTINCT_2,held_out,patchy_extinct,207.0,-16.0,Orion B molecular cloud patchy extinction,85.95273,-2.13601,4.0,25.0,111641,10178,1854,4702,3622,0.822,-1.065,3.432,5.319,3,119.1
+TEST_LOWDENS_1,held_out,lower_density,240.0,-20.0,Puppis/Canis Major lower density,95.40995,-32.44705,4.0,25.0,148542,23389,6919,11708,4762,0.116,2.629,3.162,4.954,0,152.6
+TEST_LOWDENS_2,held_out,lower_density,60.0,25.0,Hercules lower density,269.74145,34.03857,4.0,25.0,157447,24896,7499,12522,4875,-1.861,-4.631,4.77,7.539,0,179.4

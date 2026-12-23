@@ -1,0 +1,7 @@
+field_id,regime,n,gb_global_w1p0,hdb_global_w1p0,gb_global_w2p0,hdb_global_w2p0,gb_global_w5p0,hdb_global_w5p0,gb_global_w10p0,hdb_global_w10p0,gb_per_run_w1p0,hdb_per_run_w1p0,gb_per_run_w2p0,hdb_per_run_w2p0,gb_per_run_w5p0,hdb_per_run_w5p0,gb_per_run_w10p0,hdb_per_run_w10p0,gb_anylist,hdb_anylist
+TEST_EXTINCT_1,patchy_extinct,24,6,6,6,10,7,16,8,17,6,2,6,7,7,16,8,17,8,17
+TEST_EXTINCT_2,patchy_extinct,24,13,10,14,15,16,19,18,22,13,12,15,16,17,22,18,22,18,22
+TEST_LOWDENS_1,lower_density,24,17,7,17,13,18,17,18,20,14,12,17,16,18,19,18,20,18,20
+TEST_LOWDENS_2,lower_density,24,18,6,20,11,21,17,22,21,17,9,20,17,21,19,22,21,22,21
+TEST_PLANE_1,crowded_plane,24,2,2,2,5,2,13,2,14,2,2,2,3,2,9,2,14,2,17
+TEST_PLANE_2,crowded_plane,24,3,3,3,5,3,11,4,17,3,3,3,3,3,9,4,15,4,17

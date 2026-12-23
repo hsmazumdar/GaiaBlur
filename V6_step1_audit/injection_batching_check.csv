@@ -1,0 +1,13 @@
+background,ra,dec,diff_peak_z_10,diff_peak_z_20,diff_peak_z_40
+uniform_density_v5mask,15.0,0.0,0.0,0.0,0.0
+uniform_density_v5mask,135.0,60.0,0.0,0.0,0.0
+uniform_density_v5mask,255.0,-80.0,0.0,-5.447864532470703e-05,7.808208465576172e-06
+uniform_density_v5mask,75.0,89.0,,,
+uniform_density_v5mask,195.0,-89.0,,,
+uniform_density_v5mask,315.0,87.0,0.04286313056945801,,
+real_counts_v5mask,15.0,0.0,0.0,0.0,0.0
+real_counts_v5mask,135.0,60.0,0.0,0.0,
+real_counts_v5mask,255.0,-80.0,0.0,,
+real_counts_v5mask,75.0,89.0,,,
+real_counts_v5mask,195.0,-89.0,,,
+real_counts_v5mask,315.0,87.0,0.04355907440185547,,
